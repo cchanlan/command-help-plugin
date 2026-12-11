@@ -12,6 +12,11 @@ import { rankRecords, scoreRecord, suggestCommands, normalizeSearch } from '../u
 import { commandNames } from '../utils/commands.js'
 import { favoritesStore } from '../utils/favorites.js'
 import { statusText } from '../utils/status.js'
+import { statisticsStore } from '../utils/statistics.js'
+import { favoriteOwner } from '../utils/identity.js'
+import { startStatisticsTracking, ensureStatisticsTracking, stopStatisticsTracking } from '../utils/statisticsTracker.js'
+import { statisticsRule, parseStatisticsQuery, statisticsImageData, statisticsText } from '../utils/statisticsView.js'
+import { replyStatisticsImage } from '../utils/render.js'
 export { resolveScope } from '../utils/scope.js'
 
 const namesOf = record => (record.commands || commandNames(record.source, record.flags)).commands
@@ -20,9 +25,10 @@ const favoriteRecord = (records, item) => records.find(record => record.availabi
 export class CommandHelp extends plugin {
   constructor() {
     super({
-      name: '指令帮助', dsc: '插件指令卡片、关键词检索、命令测试与常用收藏',
+      name: '指令帮助', dsc: '插件指令卡片、关键词检索、命令测试、常用收藏与触发统计',
       event: 'message', priority: -501,
       rule: [
+        { reg: statisticsRule, fnc: 'statistics', desc: '查看本群或整个 Bot 的指令触发统计' },
         { reg: /^#指令更新$/, fnc: 'update', desc: '更新指令帮助插件', permission: 'master' },
         { reg: /^#指令状态$/, fnc: 'health', desc: '查看目录覆盖情况和出图状态', permission: 'master' },
         { reg: /^#指令刷新$/, fnc: 'refresh', desc: '刷新目录与帮助资料', permission: 'master' },
@@ -35,6 +41,29 @@ export class CommandHelp extends plugin {
       ],
     })
   }
+  async init() { startStatisticsTracking(loader) }
+  beforeMessage() { ensureStatisticsTracking(loader) }
+  accept() { ensureStatisticsTracking(loader); return false }
+  async onUnload() { stopStatisticsTracking(); await statisticsStore.flush() }
+
+  async statistics(e) {
+    const isGroup = Boolean(e.group_id && (e.isGroup || e.message_type === 'group'))
+    const query = parseStatisticsQuery(e.msg, isGroup)
+    if (!query) return false
+    if (query.scope === 'group' && !isGroup) { await e.reply('请在要统计的群里发送：#群指令统计'); return true }
+    if (query.scope === 'bot' && !e.isMaster) { await e.reply('整个 Bot 的指令统计仅主人可查看；群里可发送：#群指令统计'); return true }
+    try {
+      const snapshot = await statisticsStore.snapshot({ bot: String(e.self_id), group: query.scope === 'group' ? String(e.group_id) : '', period: query.period })
+      const groupName = [e.group_name, e.group?.name, e.group?.group_name, e.group?.info?.group_name].find(name => typeof name === 'string' && name.trim())?.trim() || ''
+      const data = statisticsImageData(snapshot, { ...query, bot: String(e.self_id), groupName })
+      if (!await replyStatisticsImage(e, data)) await e.reply(statisticsText(data))
+    } catch (error) {
+      globalThis.logger?.error?.(`[指令帮助] 统计查询失败: ${error.stack || error}`)
+      await e.reply(error.userMessage || '指令统计暂不可用，请稍后再试。')
+    }
+    return true
+  }
+
   async lookup(e) { return this.handle(e, '#指令') }
   async text(e) { return this.handle(e, '#指令文字') }
   async test(e) { return this.handle(e, '#测试命令') }
@@ -65,7 +94,7 @@ export class CommandHelp extends plugin {
     return true
   }
 
-  owner(e) { return `${e.self_id || e.bot?.uin || ''}:${e.user_id || ''}` }
+  owner(e) { return favoriteOwner(e.self_id || e.bot?.uin, e.user_id) }
   async favorites(e) {
     try {
       const prefix = e.msg.startsWith('#常用指令') ? '#常用指令' : '#指令收藏'

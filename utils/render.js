@@ -9,7 +9,7 @@ const pluginName = path.basename(root.replace(/[\\/]$/, ''))
 export const DIRECTORY_PAGE_SIZE = 24
 const sections = [
   ['entry', '从这里开始'], ['search', '找到你要的指令'],
-  ['match', '测试与排查'], ['favorites', '收藏常用指令'], ['maintain', '主人维护'],
+  ['match', '测试与排查'], ['favorites', '收藏常用指令'], ['statistics', '查看指令统计'], ['maintain', '主人维护'],
 ]
 export function imageData(kind, catalog, page = 1) {
   const plugins = kind === 'directory' ? directoryGroups(catalog).map(group => ({
@@ -117,4 +117,12 @@ export async function replyPluginImage(e, data) {
     if (!image) return false
     return sendSucceeded(await e.reply(image))
   } catch (error) { globalThis.logger?.warn?.(`[指令帮助] 指令卡片发送失败: ${error.message}`); return false }
+}
+
+export async function replyStatisticsImage(e, data) {
+  try {
+    const image = await imageService('statistics', data)
+    if (!image) return false
+    return sendSucceeded(await e.reply(image))
+  } catch (error) { globalThis.logger?.warn?.(`[指令帮助] 统计图片发送失败: ${error.message}`); return false }
 }

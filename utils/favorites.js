@@ -2,12 +2,12 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { randomUUID } from 'node:crypto'
+import { validFavoriteOwner as validOwner } from './identity.js'
 
 const defaultFile = fileURLToPath(new URL('../../../data/command-help-plugin/favorites.json', import.meta.url))
 const queuesKey = Symbol.for('command-help-plugin.favorite-queues')
 const queues = globalThis[queuesKey] ||= new Map()
 const businessError = message => Object.assign(new Error(message), { userMessage: message })
-const validOwner = owner => typeof owner === 'string' && /^[\w.-]{1,64}:[\w.-]{1,64}$/.test(owner)
 const validItem = item => item && typeof item.id === 'string' && typeof item.group === 'string' && item.group.length <= 120 && typeof item.command === 'string' && item.command.length > 0 && item.command.length <= 200 && typeof item.createdAt === 'string'
 
 export function createFavoritesStore({ file = defaultFile, limit = 50 } = {}) {

@@ -1,9 +1,11 @@
+import { statisticsTrackingStatus } from './statisticsTracker.js'
 import { commandNames } from './commands.js'
 import { ruleDetails } from './details.js'
 import { getDescriptionStats } from './sourceDescriptions.js'
 import { getImageStatus } from './render.js'
 
 export function statusText(catalog) {
+  const statistics = statisticsTrackingStatus()
   const visible = catalog.rules.filter(record => !record.internalExpanded)
   const names = new Set(), missing = new Set(), partial = new Set()
   for (const record of visible) {
@@ -30,6 +32,8 @@ export function statusText(catalog) {
     `源码未成功解析：${scan.errors} 次（不影响原注册规则）`,
     `图片：${images.stalled ? '截图未结束，暂用文字' : images.pending ? '生成中' : '可接收请求'}；本次加载后渲染 ${images.rendered} 次，缓存命中 ${images.cacheHits} 次`,
     `最近出图回退原因：${images.lastFailure || '无'}`,
+    `指令统计：${statistics.active ? '记录中' : '未启动'}；接入 ${statistics.wrapped} 个消息处理模块；本次进程已保存 ${statistics.handled} 条，失败 ${statistics.errors} 次`,
+    ...(statistics.lastError ? [`最近统计问题：${statistics.lastError}`] : []),
     '刷新目录与帮助资料：#指令刷新',
   ].join('\n')
 }

@@ -108,14 +108,45 @@ h2{font-size:16px;line-height:1.6;font-weight:500;color:#7c608f}
 .card-note{margin-top:9px;font-size:12px;line-height:1.7;color:#a18eaa;overflow-wrap:anywhere}
 .card-footer{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:17px 20px;margin-top:22px;border-radius:14px;background:#f6eef9;font-size:13px;color:#8c7499;line-height:1.8}
 .card-footer b{font-size:16px;color:#70428d;overflow-wrap:anywhere}.card-footer span{max-width:65%}
+
+.group-statistics .help-grid{gap:26px;padding:21px 24px;background:#f3eef9;border-radius:18px}
+.group-statistics .command{font-size:26px}.group-statistics .description{font-size:14px}
+.statistics-hero h1{font-size:60px;letter-spacing:2px}
+.statistics-scope{font-size:14px;color:#967b9b;margin-top:8px;overflow-wrap:anywhere;max-width:740px}
+.preview-badge{display:inline-block;margin-left:12px;padding:3px 9px;border-radius:12px;background:#f7e6f0;color:#b94980;font-size:11px;letter-spacing:0}
+.stats-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:4px 0 28px}
+.stats-metric{min-width:0;background:#f3edf9;border-radius:15px;padding:20px 21px}
+.stats-metric:first-child{background:#e74d89}.stats-metric p{font-size:14px;color:#8a7498}
+.stats-metric strong{display:block;font-size:36px;line-height:1.5;color:#70469e;letter-spacing:-1px;overflow-wrap:anywhere}
+.stats-metric:first-child p,.stats-metric:first-child strong{color:#fff}.stats-metric strong small{font-size:13px;font-weight:500;letter-spacing:0;margin-left:6px}
+.stats-layout{display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);gap:34px;align-items:start}
+.stats-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px;padding-bottom:12px;border-bottom:2px solid #65437f}
+.stats-head h2{font-size:21px;color:#563771;font-weight:800}.stats-head span{font-size:12px;color:#9a849f;white-space:nowrap}
+.stats-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:13px;align-items:start;padding:13px 0 15px;border-bottom:1px solid #eee7f1}
+.stats-rank{font-size:17px;color:#b6a4c0;font-weight:800;padding-top:2px}.stats-row:nth-child(2) .stats-rank{color:#df4a89}.stats-row:nth-child(3) .stats-rank{color:#a074be}.stats-row:nth-child(4) .stats-rank{color:#b79bbf}
+.stats-command{font-size:19px;color:#62407f;font-weight:700;line-height:1.5;overflow-wrap:anywhere}
+.stats-plugin{font-size:11px;color:#a18ca8;margin-top:3px;line-height:1.8;overflow-wrap:anywhere}
+.stats-value{font-size:21px;line-height:1.5;color:#bf3e7c;font-weight:800;text-align:right;white-space:nowrap}
+.stats-value small{display:block;font-size:10px;color:#ad99b4;font-weight:400}
+.stats-bar{height:12px;border-radius:6px;background:#f2eaf5;margin-top:10px;overflow:hidden}.stats-bar i{display:block;height:100%;border-radius:6px;background:#c99cd8}
+.stats-row:nth-child(2) .stats-bar i{background:#e870a1}
+.stats-plugin-row{margin:17px 0 21px}.stats-plugin-label{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#85708f;line-height:1.6}.stats-plugin-label b{font-weight:500;overflow-wrap:anywhere;min-width:0}.stats-plugin-label strong{font-size:17px;color:#bd4281;white-space:nowrap}
+.stats-trend{margin-top:31px}.stats-trend .stats-head{margin-bottom:23px}
+.stats-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;align-items:end;margin-top:6px}
+.stats-day{text-align:center;min-width:0}.stats-day-value{display:block;line-height:1.5;font-size:10px;color:#ad8cb9;margin-bottom:7px}
+.stats-day-pillar{height:94px;display:flex;align-items:flex-end;justify-content:center}.stats-day-pillar i{display:block;width:22px;max-width:80%;border-radius:5px 5px 0 0;background:#d9bde9;min-height:2px}.stats-day:last-child .stats-day-pillar i{background:#e75a94}.stats-day-date{font-size:10px;line-height:2.8;color:#a48aac;white-space:nowrap}
+.stats-hint{margin-top:22px;font-size:12px;line-height:1.9;color:#9f8aa9}.stats-hint b{display:block;font-size:14px;font-weight:600;color:#a44d86;overflow-wrap:anywhere;margin-top:5px}
+.stats-empty{padding:44px 12px;color:#a08caa;font-size:15px;line-height:1.9;text-align:center}
+.stats-notes{font-size:11px;color:#a38eac;line-height:1.9;margin-top:25px;padding-top:16px;border-top:1px solid #eee7f1}
 </style>
 </head>
 <body>
 <div id="container">
-  <header class="hero {{if kind === 'plugin'}}plugin-hero{{/if}}">
-    <p class="eyebrow">COMMAND HELP / {{if kind === 'directory'}}插件索引{{else if kind === 'plugin'}}插件指令{{else}}使用指南{{/if}}</p>
-    <h1>{{if kind === 'directory'}}插件<span>目录</span>{{else if kind === 'plugin'}}{{title}}<span>速览</span>{{else}}指令<span>帮助</span>{{/if}}</h1>
-    <p class="hero-description">{{if kind === 'directory'}}按插件查找，发现更多功能。{{else if kind === 'plugin'}}把常用功能，放在一眼就能找到的地方。{{else}}查得到指令，也看得懂匹配。{{/if}}</p>
+  <header class="hero {{if kind === 'plugin'}}plugin-hero{{else if kind === 'statistics'}}statistics-hero{{/if}}">
+    <p class="eyebrow">COMMAND HELP / {{if kind === 'directory'}}插件索引{{else if kind === 'plugin'}}插件指令{{else if kind === 'statistics'}}使用统计{{else}}使用指南{{/if}}</p>
+    <h1>{{if kind === 'directory'}}插件<span>目录</span>{{else if kind === 'plugin'}}{{title}}<span>速览</span>{{else if kind === 'statistics'}}{{periodName}}{{if scope === 'group'}}群指令{{else}}Bot指令{{/if}}<span>统计</span>{{else}}指令<span>帮助</span>{{/if}}</h1>
+    <p class="hero-description">{{if kind === 'directory'}}按插件查找，发现更多功能。{{else if kind === 'plugin'}}把常用功能，放在一眼就能找到的地方。{{else if kind === 'statistics'}}{{rangeText}}{{else}}查得到指令，也看得懂匹配。{{/if}}</p>
+    {{if kind === 'statistics'}}<p class="statistics-scope">{{scopeText}}{{if preview}}<span class="preview-badge">示例数据 · 仅展示排版</span>{{/if}}</p>{{/if}}
     <div class="hero-art" aria-hidden="true"><span class="hash">#</span><i class="spark"></i></div>
   </header>
   <main class="body-content">
@@ -126,6 +157,26 @@ h2{font-size:16px;line-height:1.6;font-weight:500;color:#7c608f}
     </div>
     {{if !plugins.length}}<p class="empty">当前会话暂无可展示的插件</p>{{/if}}
     <div class="page-nav"><span class="page-number">第 {{page}} / {{pages}} 页</span>{{if nextCommand}}<span class="next">下一页 · {{nextCommand}}</span>{{else if plugins.length}}<span>已显示全部插件</span>{{/if}}</div>
+  {{else if kind === 'statistics'}}
+    <div class="stats-metrics">{{each metrics item}}<div class="stats-metric"><p>{{item.label}}</p><strong>{{item.value}}{{if item.unit}}<small>{{item.unit}}</small>{{/if}}</strong></div>{{/each}}</div>
+    <div class="stats-layout">
+      <section class="stats-ranking">
+        <div class="stats-head"><h2>指令前十</h2><span>{{periodName}} · {{selectedTotal}} 次</span></div>
+        {{each rows row}}<article class="stats-row"><span class="stats-rank">{{row.rank}}</span><div><p class="stats-command">{{row.label}}</p><p class="stats-plugin">{{row.plugin}}</p><div class="stats-bar"><i style="width:{{row.width}}%"></i></div></div><p class="stats-value">{{row.value}}<small>{{row.percent}}%</small></p></article>{{/each}}
+        {{if !rows.length}}<p class="stats-empty">这个范围还没有触发记录<br>使用指令后，这里会慢慢热闹起来</p>{{/if}}
+      </section>
+      <aside>
+        <section><div class="stats-head"><h2>插件排行</h2><span>{{periodName}} · TOP 5</span></div>
+          {{each plugins item}}<div class="stats-plugin-row"><p class="stats-plugin-label"><b>{{item.name}}</b><strong>{{item.value}}</strong></p><div class="stats-bar"><i style="width:{{item.width}}%"></i></div></div>{{/each}}
+          {{if !plugins.length}}<p class="stats-empty">等待第一条记录</p>{{/if}}
+        </section>
+        <section class="stats-trend"><div class="stats-head"><h2>{{trendTitle}}</h2><span>固定七日 · 按日统计</span></div><div class="stats-chart">
+          {{each trend day}}<div class="stats-day"><span class="stats-day-value">{{day.value}}</span><div class="stats-day-pillar"><i style="height:{{day.height}}px"></i></div><span class="stats-day-date">{{day.label}}</span></div>{{/each}}
+        </div></section>
+        <p class="stats-hint">想看另一个时间范围？<b>{{switchCommand}}</b></p>
+      </aside>
+    </div>
+    <div class="stats-notes"><p>{{notes}}</p><p>{{if since}}从 {{since}} 开始记录 · {{else}}从首次有效触发开始记录 · {{/if}}历史数据不补算 · 日期以服务器本地时间为准</p></div>
   {{else if kind === 'plugin'}}
     <div class="plugin-summary"><span><strong>{{total}}</strong> 个功能条目</span><span>第 <b>{{page}} / {{pages}}</b> 页 · 按功能浏览</span></div>
     {{each categories category}}<section class="category">
@@ -156,7 +207,7 @@ h2{font-size:16px;line-height:1.6;font-weight:500;color:#7c608f}
     </div>
   {{/if}}
   </main>
-  <footer class="footer"><span class="footer-brand">指令帮助 · COMMAND HELP</span><span>{{if kind === 'directory'}}插件名 / 查询指令{{else if kind === 'plugin'}}示例来自插件帮助资料{{else}}多词检索 · 参数用法 · 常用收藏{{/if}}</span></footer>
+  <footer class="footer"><span class="footer-brand">指令帮助 · COMMAND HELP</span><span>{{if kind === 'directory'}}插件名 / 查询指令{{else if kind === 'plugin'}}示例来自插件帮助资料{{else}}多词检索 · 常用收藏 · 指令统计{{/if}}</span></footer>
 </div>
 </body>
 </html>
